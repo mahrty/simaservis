@@ -1,0 +1,83 @@
+:root {
+  --ink: #17252b;
+  --petrol: #0f4c5c;
+  --petrol-dark: #0a3641;
+  --amber: #e09f3e;
+  --paper: #f2f4f1;
+  --line: #d8ddd8;
+  --bs-body-font-family: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --bs-body-color: var(--ink);
+  --bs-body-bg: var(--paper);
+  --bs-primary: #0f4c5c;
+  --bs-primary-rgb: 15, 76, 92;
+  --bs-link-color: #0f4c5c;
+  --bs-link-hover-color: #0a3641;
+  --bs-border-color: var(--line);
+}
+body { background: var(--paper); }
+.btn-primary { --bs-btn-bg: #0f4c5c; --bs-btn-border-color: #0f4c5c; --bs-btn-hover-bg: #0a3641; --bs-btn-hover-border-color: #0a3641; --bs-btn-active-bg: #0a3641; --bs-btn-active-border-color: #0a3641; --bs-btn-disabled-bg: #0f4c5c; --bs-btn-disabled-border-color: #0f4c5c; }
+.btn-outline-primary { --bs-btn-color: #0f4c5c; --bs-btn-border-color: #0f4c5c; --bs-btn-hover-bg: #0f4c5c; --bs-btn-hover-border-color: #0f4c5c; --bs-btn-active-bg: #0a3641; --bs-btn-active-border-color: #0a3641; }
+.text-bg-primary { background-color: #0f4c5c !important; }
+.mono, .no-tiket { font-family: "IBM Plex Mono", ui-monospace, monospace; font-weight: 500; letter-spacing: .02em; }
+
+.app-nav { background: var(--petrol-dark); }
+.app-nav .navbar-brand { font-weight: 600; letter-spacing: .04em; }
+.app-nav .navbar-brand small { color: #9fc3cc; font-weight: 400; letter-spacing: 0; }
+.app-nav .nav-link { color: #cfe0e4; border-bottom: 2px solid transparent; }
+.app-nav .nav-link:hover { color: #fff; }
+.app-nav .nav-link.active { color: #fff; border-bottom-color: var(--amber); }
+
+.card { border-color: var(--line); border-radius: .5rem; box-shadow: none; }
+.card-header { background: #fff; font-weight: 600; }
+.table > :not(caption) > * > * { padding: .6rem .75rem; }
+.table thead th { font-weight: 600; color: #4b5b61; background: #eaeeea; border-bottom: 1px solid var(--line); white-space: nowrap; }
+
+/* Angka ringkas dashboard */
+.stat { border-left: 4px solid var(--petrol); padding: .9rem 1.1rem; background: #fff; border-radius: .5rem; border: 1px solid var(--line); border-left-width: 4px; }
+.stat .n { font-size: 1.75rem; font-weight: 600; line-height: 1.1; }
+.stat .l { color: #5b6a70; font-size: .9rem; }
+.stat.warn { border-left-color: var(--amber); }
+
+/* Label tiket (identitas utama sistem ini: tag servis yang digantung di unit) */
+.tag {
+  position: relative; display: inline-block; background: #fff; border: 2px dashed #9aa9ad;
+  border-radius: .6rem; padding: .55rem 1.1rem .55rem 2.2rem;
+}
+.tag::before {
+  content: ""; position: absolute; left: .7rem; top: 50%; width: .8rem; height: .8rem;
+  margin-top: -.4rem; border-radius: 50%; border: 2px solid #9aa9ad; background: var(--paper);
+}
+.tag .no-tiket { font-size: 1.25rem; color: var(--petrol-dark); }
+
+/* Linimasa status */
+.steps { list-style: none; margin: 0; padding: 0; }
+.steps li { position: relative; padding: 0 0 1.1rem 2rem; color: #8a979c; }
+.steps li::before { content: ""; position: absolute; left: .45rem; top: .35rem; width: .8rem; height: .8rem; border-radius: 50%; border: 2px solid #b6c0c3; background: #fff; }
+.steps li::after { content: ""; position: absolute; left: .78rem; top: 1.2rem; bottom: -.1rem; width: 2px; background: #cfd6d8; }
+.steps li:last-child::after { display: none; }
+.steps li.done { color: var(--ink); }
+.steps li.done::before { background: var(--petrol); border-color: var(--petrol); }
+.steps li.done::after { background: var(--petrol); }
+.steps li.now::before { background: var(--amber); border-color: var(--amber); box-shadow: 0 0 0 4px rgba(224,159,62,.25); }
+.steps li.now { font-weight: 600; }
+.steps li.cancel::before { background: #b23a48; border-color: #b23a48; }
+.steps .t { display: block; font-size: .8rem; color: #6c7a80; font-weight: 400; }
+
+.cek-hero { background: var(--petrol-dark); color: #fff; padding: 2.5rem 0 3rem; }
+.cek-hero h1 { font-weight: 600; letter-spacing: -.01em; }
+.cek-hero p { color: #b7d0d6; }
+.foto-unit { max-width: 100%; max-height: 260px; border-radius: .4rem; border: 1px solid var(--line); }
+
+.dl-grid { display: grid; grid-template-columns: 9.5rem 1fr; gap: .35rem 1rem; margin: 0; }
+.dl-grid dt { color: #5b6a70; font-weight: 400; }
+.dl-grid dd { margin: 0; }
+@media (max-width: 575px) { .dl-grid { grid-template-columns: 1fr; gap: 0; } .dl-grid dt { margin-top: .5rem; } }
+
+/* Nota */
+.nota { max-width: 780px; margin: 1.5rem auto; background: #fff; padding: 1.75rem; border: 1px solid var(--line); }
+@media print {
+  body { background: #fff; }
+  .nota { border: 0; margin: 0; padding: 0; max-width: none; }
+  .no-print { display: none !important; }
+  .card { border: 1px solid #ccc; }
+}
