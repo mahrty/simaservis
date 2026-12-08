@@ -1,7 +1,5 @@
 # SIMASERVIS - Sistem Informasi Manajemen Servis Perangkat Komputer
 
-\
-
 ## 1. Fitur (F01-F12) dan lokasinya
 
 | Kode | Fitur                                       |
@@ -44,22 +42,7 @@ Status **Diambil** hanya bisa lewat form "Catat bayar dan serahkan unit" (admin)
 5. Pastikan Apache `mod_rewrite` aktif dan `AllowOverride All` untuk folder tersebut.
 6. Buka `http://localhost/simaservis/`.
 
-## 4. Deploy ke InfinityFree
-
-1. Buat akun hosting, lalu di panel buat database MySQL (catat host `sqlXXX.infinityfree.com`, nama db, user, password).
-2. Unggah **isi** folder ke `htdocs/` lewat File Manager atau FTP (termasuk file `.htaccess` yang tersembunyi).
-3. Impor `database/simaservis.sql` lewat phpMyAdmin ke database tersebut.
-4. Edit `app/config.php` dengan kredensial hosting.
-5. Pastikan folder `uploads/` bisa ditulis (izin 755; naikkan ke 775/777 hanya bila unggah foto gagal).
-6. Aktifkan SSL gratis dari panel, lalu buka domain Anda.
-
-Catatan InfinityFree (berdasarkan pengalaman umum, cek dokumentasi terbaru):
-
-- Hosting gratis memasang tantangan anti-bot JavaScript. Browser biasa lolos, tetapi **Postman/curl bisa terblokir** dan menerima halaman HTML. Uji API Postman di XAMPP lokal, dan untuk demo online tunjukkan lewat browser (halaman `/cek` dan tombol ubah status memanggil API yang sama). Bila perlu tampilkan hasil Postman lokal di laporan.
-- Ada batas hit harian; dashboard tidak melakukan polling sehingga hemat.
-- Pengiriman e-mail/WhatsApp keluar biasanya dibatasi, sehingga fitur P1 sengaja tidak disertakan.
-
-## 5. REST API (JSON)
+## 4. REST API (JSON)
 
 Koleksi Postman: `docs/SIMASERVIS.postman_collection.json` (atur variabel `baseUrl`).
 
@@ -82,7 +65,7 @@ curl -s $BASE/api/tiket/TFX-20261201-001
 
 Kode HTTP: 200 sukses, 400 format salah, 401 belum/invalid token, 403 tidak berhak, 404 tidak ada, 419 CSRF salah, 422 aturan bisnis dilanggar, 429 terlalu banyak percobaan login.
 
-## 6. Keamanan yang diterapkan
+## 7. Keamanan yang diterapkan
 
 - **SQL injection:** seluruh query memakai prepared statement native (`PDO::ATTR_EMULATE_PREPARES = false`); nilai LIMIT/OFFSET di-cast ke int.
 - **XSS:** semua keluaran di-escape dengan `e()`; data ke JavaScript lewat `json_encode` dengan flag `HEX_TAG`; halaman publik membangun DOM dengan escape.
@@ -92,39 +75,7 @@ Kode HTTP: 200 sukses, 400 format salah, 401 belum/invalid token, 403 tidak berh
 - **Integritas data:** transaksi + `SELECT ... FOR UPDATE` pada perubahan status/stok, pengurangan stok atomik (`stok >= jumlah`), foreign key, unique `no_tiket`.
 - Folder `app/`, `database/`, `tests/`, `docs/` diblokir lewat `.htaccess`.
 
-## 7. Menjalankan unit test (P5)
-
-```bash
-php tests/run.php            # tanpa Composer (pakai shim ringan)
-vendor/bin/phpunit           # bila PHPUnit terpasang
-```
-
-18 kasus: alur status, hak peran, hitung biaya, nomor tiket, validasi HP/username/tanggal, penyamaran nama.
-
-## 8. Daftar uji black-box (isi kolom Hasil saat menguji)
-
-| No  | Skenario                                          | Hasil diharapkan                             | Hasil |
-| --- | ------------------------------------------------- | -------------------------------------------- | ----- |
-| 1   | Login admin/admin123                              | Masuk dashboard                              |       |
-| 2   | Login password salah 5 kali                       | Diblokir 15 menit                            |       |
-| 3   | Terima unit dengan pelanggan baru + foto          | Tiket `TFX-hari ini-001`, riwayat "Diterima" |       |
-| 4   | Terima unit kedua di hari yang sama               | Nomor `-002`                                 |       |
-| 5   | Teknisi buka tiket milik teknisi lain             | 403                                          |       |
-| 6   | Ubah status loncat (Diterima ke Dalam perbaikan)  | Ditolak                                      |       |
-| 7   | Tambah part melebihi stok                         | Ditolak, stok tetap                          |       |
-| 8   | Tambah part valid                                 | Stok berkurang, biaya naik                   |       |
-| 9   | Batalkan pemakaian part                           | Stok kembali                                 |       |
-| 10  | Status Selesai lalu admin catat bayar             | Status Diambil, tercatat di laporan          |       |
-| 11  | Pemilik membuka `/tiket` atau `/users`            | 403                                          |       |
-| 12  | `/cek/TFX-...` tanpa login                        | Linimasa tampil, nama disamarkan             |       |
-| 13  | Cek nomor tiket ngawur                            | Pesan 400/404                                |       |
-| 14  | Laporan periode + ekspor Excel                    | File .xlsx 3 sheet terbuka di Excel          |       |
-| 15  | Nota: cetak dan pindai QR                         | Membuka halaman cek status                   |       |
-| 16  | Postman: login, ubah status, tanpa token          | 200, 200, 401                                |       |
-| 17  | Tampilan di ponsel                                | Responsif, menu collapse                     |       |
-| 18  | Kirim form tanpa token CSRF (hapus input `_csrf`) | 419                                          |       |
-
-## 9. Struktur folder
+## 8. Struktur folder
 
 ```
 index.php            front controller
@@ -141,18 +92,11 @@ uploads/             foto unit
 tests/ docs/         unit test, ERD, koleksi Postman
 ```
 
-## 10. Batasan yang diketahui
+## 9. Pembagian tugas 
 
-- Ekspor PDF memakai cetak browser ("Simpan sebagai PDF"), dan Excel memakai penulis .xlsx internal; keduanya tanpa Dompdf/PhpSpreadsheet agar bisa diunggah tanpa Composer.
-- Bootstrap, Chart.js, dan QR memuat dari CDN sehingga perlu internet saat dibuka.
-- Pembatalan tiket tidak mengembalikan stok part yang sudah tercatat.
-- Fitur P1 (WhatsApp/e-mail), P3, P4 tidak disertakan (maksimal 2 fitur pengembangan dihitung; P2 + P5 sudah ada).
-
-## 11. Pembagian tugas (isi sesuai kelompok)
-
-| Anggota  | Bagian | Minimal 15 commit |
-| -------- | ------ | ----------------- |
-| (nama 1) |        |                   |
-| (nama 2) |        |                   |
-| (nama 3) |        |                   |
+| Anggota                   | Bagian                         | 
+| ------------------------- | ------------------------------ | 
+| Indah ft                  |                                |          
+| Mhd. Irgan Chairil Mahfiz |    setup-auth-user-pelanggan   | 
+| Muhammad Farqi            |                                |
 
