@@ -98,5 +98,5 @@ tests/ docs/         unit test, ERD, koleksi Postman
 | ------------------------- | ------------------------------ | 
 | Indah Fitriani Aziz Pasaribu|    penerimaan-unit-tiket-servis|          
 | Mhd. Irgan Chairil Mahfiz |    setup-auth-user-pelanggan   | 
-| Muhammad Farqi            |                                |
+| Muhammad Farqi Adiputra   |    suku-cadang-biaya           |
 
